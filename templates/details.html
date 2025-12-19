@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ meal.strMeal }}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family: Arial,Helvetica,sans-serif;margin:20px}
+    .back{margin-bottom:12px;display:inline-block}
+    .top{display:flex;gap:20px;align-items:flex-start}
+    img.thumb{width:320px;border-radius:8px;object-fit:cover}
+    .meta{max-width:800px}
+    ul{line-height:1.6}
+    .small{color:#555}
+  </style>
+</head>
+<body>
+  <a class="back" href="{{ url_for('index') }}">⬅ Back home</a>
+  <h1>{{ meal.strMeal }}</h1>
+
+  <div class="top">
+    <img class="thumb" src="{{ meal.strMealThumb }}" alt="{{ meal.strMeal }}">
+    <div class="meta">
+      <p class="small"><strong>Category:</strong> {{ meal.strCategory }} • <strong>Area:</strong> {{ meal.strArea }}</p>
+
+      <h3>Ingredients</h3>
+      <ul>
+        {% for it in ingredients %}
+          <li>{{ it.ingredient }} {% if it.measure %}- {{ it.measure }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <h3>Instructions</h3>
+  <p style="white-space:pre-wrap">{{ meal.strInstructions }}</p>
+</body>
+</html>

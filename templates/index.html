@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Meal DB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fef7f3;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        nav {
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        nav a {
+            margin-right: 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav a.active {
+            color: #ff7b47;
+            font-weight: 600;
+        }
+        h1 span { color: #ff7b47; }
+
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 40px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        .tile {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+        .tile:hover {
+            transform: translateY(-5px);
+            border-color: #ff7b47;
+        }
+        .title { font-size: 20px; font-weight: 600; }
+        .desc { font-size: 14px; color: #666; }
+        .arrow { float: right; font-size: 20px; }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo"><strong>Meal DB</strong></div>
+    <div>
+        <a class="active">Home</a>
+        <a href="/search">Search</a>
+        <a href="/categories">Menu</a>
+        <a href="/areas">Restaurants</a>
+        <a href="/ai">AI Chef</a>
+    </div>
+</nav>
+
+<h1>Meal <span>DB</span></h1>
+<p>Discover recipes, analyze ingredients, and find the best foods.</p>
+
+<div class="tiles">
+
+    <div class="tile" onclick="location.href='/search'">
+        <div class="title">Search Meal Name</div>
+        <div class="desc">Find detailed recipes & ingredients.</div>
+        <div class="arrow">→</div>
+    </div>
+
+    <div class="tile" onclick="location.href='/categories'">
+        <div class="title">View Category</div>
+        <div class="desc">Chicken, Veg, Dessert…</div>
+        <div class="arrow">→</div>
+    </div>
+
+    <div class="tile" onclick="location.href='/areas'">
+        <div class="title">Find by Area</div>
+        <div class="desc">Search dishes by country.</div>
+        <div class="arrow">→</div>
+    </div>
+
+    <div class="tile" onclick="location.href='/smart'">
+        <div class="title">Smart Ingredients</div>
+        <div class="desc">See meals sorted by least ingredients.</div>
+        <div class="arrow">→</div>
+    </div>
+
+    <div class="tile" onclick="location.href='/steps'">
+        <div class="title">Cooking Steps</div>
+        <div class="desc">Clear step-by-step instructions.</div>
+        <div class="arrow">→</div>
+    </div>
+
+    <div class="tile" onclick="location.href='/ai'">
+        <div class="title">AI Chef Chat</div>
+        <div class="desc">Ask AI for tips & pairings.</div>
+        <div class="arrow">→</div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><title>Categories</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav class="navbar"><div class="nav-left"><div class="logo-pill">Plate</div><span class="nav-brand">Meal DB</span></div>
+<div class="nav-links"><a href="/">Home</a> <a href="/search">Search</a> <a href="/categories" class="active">Menu</a> <a href="/areas">Restaurants</a> <a href="/ai">AI Chef</a></div></nav>
+<div class="page"><h1>All Categories</h1>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+{% for cat in categories %}
+<div style="background:white;padding:20px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.08);text-align:center;">
+<img src="{{ cat.strCategoryThumb }}" style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+<h3><a href="/search?query={{ cat.strCategory }}" style="color:#f97316;text-decoration:none;">{{ cat.strCategory }}</a></h3>
+</div>
+{% endfor %}
+</div></div></body></html>
+EOF# 4. CREATE categories.html — THIS COMMAND WORKS 100%
+cat > templates/categories.html << 'EOF'
+<!DOCTYPE html>
+<html><head><title>Categories</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav class="navbar"><div class="nav-left"><div class="logo-pill">Plate</div><span class="nav-brand">Meal DB</span></div>
+<div class="nav-links"><a href="/">Home</a> <a href="/search">Search</a> <a href="/categories" class="active">Menu</a> <a href="/areas">Restaurants</a> <a href="/ai">AI Chef</a></div></nav>
+<div class="page"><h1>All Categories</h1>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+{% for cat in categories %}
+<div style="background:white;padding:20px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.08);text-align:center;">
+<img src="{{ cat.strCategoryThumb }}" style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+<h3><a href="/search?query={{ cat.strCategory }}" style="color:#f97316;text-decoration:none;">{{ cat.strCategory }}</a></h3>
+</div>
+{% endfor %}
+</div></div></body></html>
